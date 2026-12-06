@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sugar Daddies, Sugarbabies & Sugarmommies</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#100e0c;color:#fff;font-family:Arial,sans-serif}
+header{padding:22px;text-align:center;background:#080706;border-bottom:1px solid #b89550}
+h1{color:#d6b66c;font-size:25px}
+nav{text-align:center;padding:15px}
+nav a{color:#e3c477;margin:10px;text-decoration:none}
+.hero{text-align:center;padding:85px 20px;background:linear-gradient(#0009,#000b),linear-gradient(135deg,#382719,#100e0c)}
+.hero h2{font-size:38px;color:#e5c579}
+.hero p{line-height:1.7;color:#eee}
+button{background:#d6b66c;color:#17120b;padding:14px 25px;border:0;border-radius:6px;font-weight:bold;cursor:pointer}
+section{padding:35px 20px;text-align:center}
+.card{max-width:500px;margin:20px auto;padding:25px;border:1px solid #b89550;border-radius:12px;background:#1b1814}
+input,select{width:100%;padding:13px;margin:8px 0;border-radius:5px;border:1px solid #b89550;background:#29231c;color:white}
+footer{text-align:center;padding:25px;color:#bbb;border-top:1px solid #b89550}
+a{color:#e3c477}
+</style>
+</head>
+<body>
+<header>
+<h1>SUGAR DADDIES</h1>
+<p style="color:#e3c477">SUGARBABIES & SUGARMOMMIES</p>
+<nav>
+<a href="#home">Home</a>
+<a href="#join">Join</a>
+<a href="#about">About</a>
+</nav>
+</header>
+
+<div class="hero" id="home">
+<h2>Luxury Meets Connection</h2>
+<p>Meet generous, caring and ambitious adults from around the world.</p>
+<p>Discover companionship, meaningful relationships and new connections.</p>
+<a href="#join"><button>JOIN NOW</button></a>
+</div>
+
+<section id="about">
+<h2 style="color:#d6b66c">Welcome to Our Global Community</h2>
+<p>Connect with adults from Kenya, USA, UK, Canada and beyond.</p>
+<div class="card">
+<h3>Worldwide Connections</h3>
+<p>Meet people from different countries and cultures.</p>
+</div>
+<div class="card">
+<h3>Real Relationships</h3>
+<p>Build connections based on honesty, respect and mutual expectations.</p>
+</div>
+<div class="card">
+<h3>Adults Only</h3>
+<p>Membership is strictly for people aged 18 and above.</p>
+</div>
+</section>
+
+<section id="join">
+<div class="card">
+<h2 style="color:#d6b66c">Become a Member</h2>
+<p>One-time membership fee</p>
+<h1>KSh 100</h1>
+<p>Create your account and join our worldwide community.</p>
+<form onsubmit="event.preventDefault();alert('Registration backend is coming soon. No payment has been taken.');">
+<input type="text" placeholder="Your full name" required>
+<input type="email" placeholder="Email address" required>
+<input type="number" placeholder="Age (18+)" min="18" required>
+<select required>
+<option value="">Select your country</option>
+<option>Kenya</option>
+<option>United States</option>
+<option>United Kingdom</option>
+<option>Canada</option>
+<option>Other</option>
+</select>
+<select required>
+<option value="">I am interested in...</option>
+<option>Finding a generous partner</option>
+<option>Finding companionship</option>
+<option>Finding a relationship</option>
+<option>Meeting new people</option>
+</select>
+<button type="submit">REGISTER NOW</button>
+</form>
+<p style="font-size:12px">Registration preview only. Secure account and payment services will be connected next.</p>
+</div>
+</section>
+
+<footer>
+<p>© 2026 Sugar Daddies, Sugarbabies & Sugarmommies</p>
+<p>Adults 18+ | Respect | Privacy | Safety</p>
+<p>No guaranteed sponsorship or financial gifts.</p>
+</footer>
+</body>
+</html>
