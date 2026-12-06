@@ -3,96 +3,164 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sugar Daddies, Sugarbabies & Sugarmommies</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sugar Daddies | Sugarbabies | Sugarmommies</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#100e0c;color:#fff;font-family:Arial,sans-serif}
-header{padding:22px;text-align:center;background:#080706;border-bottom:1px solid #b89550}
-h1{color:#d6b66c;font-size:25px}
-nav{text-align:center;padding:15px}
-nav a{color:#e3c477;margin:10px;text-decoration:none}
-.hero{text-align:center;padding:85px 20px;background:linear-gradient(#0009,#000b),linear-gradient(135deg,#382719,#100e0c)}
-.hero h2{font-size:38px;color:#e5c579}
-.hero p{line-height:1.7;color:#eee}
-button{background:#d6b66c;color:#17120b;padding:14px 25px;border:0;border-radius:6px;font-weight:bold;cursor:pointer}
-section{padding:35px 20px;text-align:center}
-.card{max-width:500px;margin:20px auto;padding:25px;border:1px solid #b89550;border-radius:12px;background:#1b1814}
-input,select{width:100%;padding:13px;margin:8px 0;border-radius:5px;border:1px solid #b89550;background:#29231c;color:white}
-footer{text-align:center;padding:25px;color:#bbb;border-top:1px solid #b89550}
-a{color:#e3c477}
+body{margin:0;background:#100e0c;color:white;font-family:Arial,sans-serif}
+header{text-align:center;padding:25px;background:#080706;border-bottom:2px solid #c8a65b}
+h1,h2{color:#d6b66c}
+nav a{color:#d6b66c;margin:10px;text-decoration:none}
+.hero{text-align:center;padding:70px 15px;background:linear-gradient(120deg,#49351d,#100e0c)}
+button{padding:13px 22px;background:#d6b66c;border:0;border-radius:5px;font-weight:bold;cursor:pointer}
+.card{max-width:450px;margin:25px auto;padding:22px;background:#211c16;border:1px solid #b89550;border-radius:10px}
+input,select{display:block;width:100%;box-sizing:border-box;padding:13px;margin:10px 0;background:#30291f;color:white;border:1px solid #b89550;border-radius:5px}
+section{text-align:center;padding:20px}
+footer{text-align:center;padding:25px;color:#aaa}
 </style>
 </head>
 <body>
 <header>
 <h1>SUGAR DADDIES</h1>
-<p style="color:#e3c477">SUGARBABIES & SUGARMOMMIES</p>
+<h2>SUGARBABIES & SUGARMOMMIES</h2>
 <nav>
 <a href="#home">Home</a>
-<a href="#join">Join</a>
-<a href="#about">About</a>
+<a href="#register">Join</a>
+<a href="#login">Login</a>
 </nav>
 </header>
 
 <div class="hero" id="home">
-<h2>Luxury Meets Connection</h2>
-<p>Meet generous, caring and ambitious adults from around the world.</p>
-<p>Discover companionship, meaningful relationships and new connections.</p>
-<a href="#join"><button>JOIN NOW</button></a>
+<h2>Meet. Connect. Discover.</h2>
+<p>Connect with adults from all nationalities worldwide.</p>
+<p>Find companionship and meaningful relationships.</p>
+<button onclick="document.getElementById('register').scrollIntoView()">JOIN NOW</button>
 </div>
 
-<section id="about">
-<h2 style="color:#d6b66c">Welcome to Our Global Community</h2>
-<p>Connect with adults from Kenya, USA, UK, Canada and beyond.</p>
-<div class="card">
-<h3>Worldwide Connections</h3>
-<p>Meet people from different countries and cultures.</p>
-</div>
-<div class="card">
-<h3>Real Relationships</h3>
-<p>Build connections based on honesty, respect and mutual expectations.</p>
-</div>
-<div class="card">
-<h3>Adults Only</h3>
-<p>Membership is strictly for people aged 18 and above.</p>
-</div>
+<section>
+<h2>Welcome to our global community</h2>
+<p>Meet people from Kenya, USA, UK, Canada and beyond.</p>
+<p>Membership fee: KSh 100</p>
+<p>For adults aged 18 and above only.</p>
 </section>
 
-<section id="join">
+<section id="register">
 <div class="card">
-<h2 style="color:#d6b66c">Become a Member</h2>
-<p>One-time membership fee</p>
-<h1>KSh 100</h1>
-<p>Create your account and join our worldwide community.</p>
-<form onsubmit="event.preventDefault();alert('Registration backend is coming soon. No payment has been taken.');">
-<input type="text" placeholder="Your full name" required>
-<input type="email" placeholder="Email address" required>
-<input type="number" placeholder="Age (18+)" min="18" required>
-<select required>
-<option value="">Select your country</option>
+<h2>Create Your Account</h2>
+<form id="registerForm">
+<input id="fullName" placeholder="Full name" required>
+<input id="email" type="email" placeholder="Email address" required>
+<input id="password" type="password" minlength="8" placeholder="Password (8 characters minimum)" required>
+<input id="age" type="number" min="18" placeholder="Your age (18+)" required>
+<select id="country" required>
+<option value="">Choose your country</option>
 <option>Kenya</option>
 <option>United States</option>
 <option>United Kingdom</option>
 <option>Canada</option>
 <option>Other</option>
 </select>
-<select required>
-<option value="">I am interested in...</option>
-<option>Finding a generous partner</option>
-<option>Finding companionship</option>
-<option>Finding a relationship</option>
-<option>Meeting new people</option>
+<select id="interest" required>
+<option value="">What are you looking for?</option>
+<option>Generous partner</option>
+<option>Companionship</option>
+<option>Serious relationship</option>
+<option>New friendships</option>
 </select>
-<button type="submit">REGISTER NOW</button>
+<button type="submit">REGISTER</button>
 </form>
-<p style="font-size:12px">Registration preview only. Secure account and payment services will be connected next.</p>
+<p id="registerMessage"></p>
+</div>
+</section>
+
+<section id="login">
+<div class="card">
+<h2>Member Login</h2>
+<form id="loginForm">
+<input id="loginEmail" type="email" placeholder="Email address" required>
+<input id="loginPassword" type="password" placeholder="Password" required>
+<button type="submit">LOGIN</button>
+</form>
+<p id="loginMessage"></p>
 </div>
 </section>
 
 <footer>
-<p>© 2026 Sugar Daddies, Sugarbabies & Sugarmommies</p>
-<p>Adults 18+ | Respect | Privacy | Safety</p>
-<p>No guaranteed sponsorship or financial gifts.</p>
+<p>Sugar Daddies, Sugarbabies & Sugarmommies</p>
+<p>Worldwide connections | 18+ only</p>
+<p>Membership does not guarantee sponsorship or gifts.</p>
 </footer>
+
+<script>
+const PROJECT_URL = "YOUR_SUPABASE_PROJECT_URL";const"https://hspsambwrpenjtmorodz.supabase.co";
+const PUBLIC_KEY = "YOUR_SUPABASE_PUBLISHABLE_KEY";sb_publishable_q6hl0qAgL61imFRIJI9M-w_T0qS2Bi-
+
+const client = window.supabase.createClient(PROJECT_URL, PUBLIC_KEY);
+
+document.getElementById("registerForm").onsubmit = async function(event) {
+event.preventDefault();
+
+const message = document.getElementById("registerMessage");
+message.textContent = "Please wait...";
+
+const name = document.getElementById("fullName").value.trim();
+const email = document.getElementById("email").value.trim();
+const password = document.getElementById("password").value;
+const age = Number(document.getElementById("age").value);
+const country = document.getElementById("country").value;
+const interest = document.getElementById("interest").value;
+
+if (age < 18) {
+message.textContent = "You must be at least 18 years old.";
+return;
+}
+
+const result = await client.auth.signUp({
+email: email,
+password: password
+});
+
+if (result.error) {
+message.textContent = result.error.message;
+return;
+}
+
+if (result.data.user) {
+const profile = await client.from("members").insert({
+id: result.data.user.id,
+full_name: name,
+age: age,
+country: country,
+interested_in: interest
+});
+
+if (profile.error) {
+message.textContent = "Account created, but profile saving failed: " + profile.error.message;
+return;
+}
+}
+
+message.textContent = "Account created! Please check your email to confirm registration. Payment activation is coming next.";
+};
+
+document.getElementById("loginForm").onsubmit = async function(event) {
+event.preventDefault();
+
+const message = document.getElementById("loginMessage");
+message.textContent = "Signing in...";
+
+const result = await client.auth.signInWithPassword({
+email: document.getElementById("loginEmail").value.trim(),
+password: document.getElementById("loginPassword").value
+});
+
+if (result.error) {
+message.textContent = result.error.message;
+return;
+}
+
+message.textContent = "Welcome! You are logged in successfully.";
+};
+</script>
 </body>
 </html>
